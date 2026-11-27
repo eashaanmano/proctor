@@ -1,0 +1,25 @@
+{
+  "name": "proctor-monorepo",
+  "private": true,
+  "type": "module",
+  "description": "Proctor: a firewall and flight recorder for AI agents.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/core"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tsc -b packages/core",
+    "typecheck": "tsc -b packages/core",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "node scripts/clean.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,21 @@
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+.proctor/
+.env
+.env.*
+!.env.example
+*.log
+.gateway.out
+.gateway.err
+.agent*.out
+.demo.out
+.DS_Store
+Thumbs.db
+
+# Impeccable runtime directories (committed design records live beside them)
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/config.local.json
