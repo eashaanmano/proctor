@@ -1,7 +1,7 @@
 {
   "name": "@proctor/core",
   "version": "0.1.0",
-  "description": "Core logic for Proctor: the hash-chained ledger and evidence reports.",
+  "description": "Core logic for Proctor: the response scanner, the hash-chained ledger and evidence reports.",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
