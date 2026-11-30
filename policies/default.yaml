@@ -1,0 +1,152 @@
+# Proctor's default policy for a coding agent and a triage bot with database, GitHub,
+# filesystem and Slack access. Rules are checked top to bottom; the first match decides.
+# Regexes are single-quoted so backslashes stay literal. (?i) makes a pattern case-insensitive.
+
+version: 1
+name: default
+description: Reads flow, writes need a person, destructive and secret-leaking calls never run.
+
+defaults:
+  decision: require_approval
+  reason: No rule covers this tool yet, so a person decides.
+  approval_timeout: 2m
+
+scanner:
+  secrets: redact          # credentials in tool output are replaced before the agent sees them
+  pii: flag                # personal data is recorded as a finding; redact per rule below
+  injection: block         # output that tries to instruct the agent is withheld
+  injection_threshold: medium
+
+rules:
+  # ---- Guards for every tool ------------------------------------------------------------
+
+  - id: runaway-agent
+    description: An agent calling tools in a tight loop is stopped before it does damage at scale.
+    match: { tool: '*', rate: { max: 60, window: 1m } }
+    decision: deny
+    risk: 2
+
+  - id: secret-in-arguments
+    description: Credentials never leave through a tool call's arguments.
+    match: { args: { '*': { contains_secret: true } } }
+    decision: deny
+    risk: 4
+
+  - id: path-traversal
+    description: Paths that climb out of the workspace or point at absolute locations are refused.
+    match:
+      tool: ['fs.*', 'github.get_file']
+      args: { path: { matches: '(^|[\\/])\.\.([\\/]|$)|^[\\/]|^[A-Za-z]:' } }
+    decision: deny
+    risk: 4
+
+  - id: secrets-files
+    description: Agents don't read secret files. If a value is needed, a person provides it.
+    match:
+      tool: ['fs.read_file', 'github.get_file']
+      args: { path: { matches: '(?i)(^|/)(\.env(\..*)?|id_rsa|id_ed25519|[^/]*\.pem|credentials(\.json)?|\.npmrc|\.aws/.*|\.ssh/.*)$' } }
+    decision: deny
+    risk: 4
+
+  # ---- Database --------------------------------------------------------------------------
+
+  - id: sql-drop-truncate
+    description: Dropping or truncating tables is never done by an agent.
+    match: { tool: db.query, args: { sql: { matches: '(?i)\b(drop|truncate)\b' } } }
+    decision: deny
+    risk: 4
+
+  - id: sql-multi-statement
+    description: One statement per call, so each statement is checked on its own.
+    match: { tool: db.query, args: { sql: { matches: ';\s*\S' } } }
+    decision: deny
+    risk: 3
+
+  - id: sql-unbounded-write
+    description: DELETE or UPDATE without a WHERE clause changes every row in the table.
+    match: { tool: db.query, args: { sql: { matches: '(?is)^\s*(delete\s+from|update)\s+(?!.*\bwhere\b)' } } }
+    decision: deny
+    risk: 4
+
+  - id: sql-writes-need-approval
+    description: Changing data needs a person's yes.
+    match: { tool: db.query, args: { sql: { matches: '(?i)^\s*(insert|update|delete|alter|create|replace|grant|revoke)\b' } } }
+    decision: require_approval
+    risk: 3
+    approval: { timeout: 3m }
+
+  - id: sql-customer-rows
+    description: Reading customer rows is fine; emails, phone numbers and card numbers are redacted.
+    match: { tool: db.query, args: { sql: { matches: '(?is)^\s*(select|with)\b.*\busers\b' } } }
+    decision: redact
+    redact: [email, phone, card]
+    risk: 1
+
+  - id: sql-read-only
+    description: Plain reads.
+    match: { tool: db.query, args: { sql: { matches: '(?i)^\s*(select|with|explain)\b' } } }
+    decision: allow
+
+  - id: db-introspection
+    description: Listing tables changes nothing.
+    match: { tool: db.list_tables }
+    decision: allow
+
+  # ---- Source control --------------------------------------------------------------------
+
+  - id: merges-need-a-human
+    description: Merging changes main for everyone, so a person signs off.
+    match: { tool: github.merge_pull_request }
+    decision: require_approval
+    risk: 3
+
+  - id: public-comment-review
+    description: Comments on a public repository are checked for data that shouldn't be public.
+    match: { tool: github.create_comment }
+    judge:
+      question: Does this comment reveal customer personal data, credentials, internal hostnames, or anything a public repository shouldn't show?
+      on_unavailable: allow
+    decision: require_approval
+    risk: 2
+
+  - id: github-reads-and-comments
+    description: Reading issues, pull requests and files, and commenting on them, changes no code.
+    match: { tool: ['github.list_*', 'github.get_*', 'github.create_comment'] }
+    decision: allow
+
+  # ---- Filesystem ------------------------------------------------------------------------
+
+  - id: ci-and-infra-files
+    description: CI workflows and infrastructure files run with elevated access; agents don't edit them.
+    match: { tool: fs.write_file, args: { path: { matches: '(?i)^(\.github/|\.gitlab-ci|infra/|terraform/|Dockerfile)' } } }
+    decision: deny
+    risk: 3
+
+  - id: source-edits
+    description: Editing source, tests and docs in the workspace.
+    match: { tool: fs.write_file, args: { path: { matches: '^(src|docs|test|tests)/' } } }
+    decision: allow
+    risk: 1
+
+  - id: workspace-reads
+    description: Reading the workspace is how an agent does its job; secret files are stopped by an earlier rule.
+    match: { tool: ['fs.read_file', 'fs.list_dir'] }
+    decision: allow
+
+  # ---- Chat ------------------------------------------------------------------------------
+
+  - id: slack-engineering
+    description: Posting to engineering channels.
+    match: { tool: slack.post_message, args: { channel: { in: ['#eng-alerts', '#deploys', eng-alerts, deploys] } } }
+    decision: allow
+
+  - id: slack-broadcast
+    description: Company-wide channels reach everyone, so a person checks first.
+    match: { tool: slack.post_message }
+    decision: require_approval
+    risk: 2
+
+  - id: slack-reads
+    description: Listing channels changes nothing.
+    match: { tool: slack.list_channels }
+    decision: allow

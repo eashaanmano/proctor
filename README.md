@@ -4,11 +4,28 @@ A firewall and flight recorder for AI agents.
 
 Proctor sits between an AI agent and the MCP tool servers it uses. It decides every tool call against a policy you can read, holds risky calls for a person, scans what comes back for secrets and injected instructions, and records all of it in a tamper-evident ledger.
 
-> **Work in progress.** So far: the hash-chained ledger every later piece writes to, and the scanner that checks tool output before an agent reads it.
+> **Work in progress.** So far there are three pieces:
+> - the policy engine that decides each tool call
+> - the scanner that checks tool output before an agent reads it
+> - the hash-chained ledger every later piece writes to
 
 ## What's here
 
-`packages/core` holds the shared types and utilities, the response scanner, the ledger's hash chain, and the evidence-report renderer.
+`packages/core` holds the shared types and utilities, the policy engine, the response scanner, the ledger's hash chain, and the evidence-report renderer.
+
+### Policy engine
+
+A policy is a YAML file: defaults, scanner settings and an ordered list of rules. For each tool call, **the first rule whose conditions all hold decides** one of `allow`, `deny`, `require_approval` or `redact`. When no rule matches, the policy's default applies, and if the policy sets none, that default is `deny`.
+
+- **Rules match on:**
+  - the tool, as globs on `server.tool`
+  - the agent
+  - argument conditions: regex, equality, lists, numeric ranges, and "contains a credential"
+  - per-agent rate limits
+- **A rule can also ask an LLM judge a yes-or-no question** once its static conditions hold. A "no" passes evaluation to the next rule. When no judge is available, the rule's `on_unavailable` decision applies.
+- **Every evaluation returns a trace** of the rules it checked, in order, and why each did or didn't match. That trace is what lets a person see why a call was stopped.
+
+[`policies/default.yaml`](policies/default.yaml) is a 20-rule starting policy for agents working with a database, GitHub, a file workspace and Slack. [`docs/policy.md`](docs/policy.md) is the full reference.
 
 ### Response scanner
 

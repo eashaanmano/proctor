@@ -1,7 +1,7 @@
 {
   "name": "@proctor/core",
   "version": "0.1.0",
-  "description": "Core logic for Proctor: the response scanner, the hash-chained ledger and evidence reports.",
+  "description": "Policy engine, response scanner, hash-chain and evidence report logic for Proctor.",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
@@ -12,5 +12,9 @@
       "default": "./dist/index.js"
     }
   },
-  "files": ["dist"]
+  "files": ["dist"],
+  "dependencies": {
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  }
 }
