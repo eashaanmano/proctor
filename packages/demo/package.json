@@ -1,0 +1,24 @@
+{
+  "name": "@proctor/demo",
+  "version": "0.1.0",
+  "description": "Demo upstream MCP servers (database, GitHub, filesystem, Slack) for trying Proctor without real credentials. All data is synthetic.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "proctor-demo": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "dependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "zod": "^4.6.7"
+  }
+}

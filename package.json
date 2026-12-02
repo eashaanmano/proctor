@@ -5,14 +5,15 @@
   "description": "Proctor: a firewall and flight recorder for AI agents.",
   "license": "MIT",
   "workspaces": [
-    "packages/core"
+    "packages/core",
+    "packages/demo"
   ],
   "engines": {
     "node": ">=22.13"
   },
   "scripts": {
-    "build": "tsc -b packages/core",
-    "typecheck": "tsc -b packages/core",
+    "build": "tsc -b packages/core packages/demo",
+    "typecheck": "tsc -b packages/core packages/demo",
     "test": "vitest run",
     "test:watch": "vitest",
     "clean": "node scripts/clean.mjs"
