@@ -6,14 +6,15 @@
   "license": "MIT",
   "workspaces": [
     "packages/core",
-    "packages/demo"
+    "packages/demo",
+    "packages/gateway"
   ],
   "engines": {
     "node": ">=22.13"
   },
   "scripts": {
-    "build": "tsc -b packages/core packages/demo",
-    "typecheck": "tsc -b packages/core packages/demo",
+    "build": "tsc -b packages/core packages/demo packages/gateway",
+    "typecheck": "tsc -b packages/core packages/demo packages/gateway",
     "test": "vitest run",
     "test:watch": "vitest",
     "clean": "node scripts/clean.mjs"

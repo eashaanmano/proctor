@@ -4,17 +4,22 @@ A firewall and flight recorder for AI agents.
 
 Proctor sits between an AI agent and the MCP tool servers it uses. It decides every tool call against a policy you can read, holds risky calls for a person, scans what comes back for secrets and injected instructions, and records all of it in a tamper-evident ledger.
 
-> **Work in progress.** So far there are four pieces:
+> **Work in progress.** So far there are five pieces:
 > - the policy engine that decides each tool call
 > - the scanner that checks tool output before an agent reads it
 > - the hash-chained ledger every later piece writes to
 > - four demo MCP servers with synthetic data, for Proctor to sit in front of
+> - the gateway's call pipeline, which runs each call through all of the above
+>
+> Agents can't connect to the gateway over the network yet.
 
 ## What's here
 
 `packages/core` holds the shared types and utilities, the policy engine, the response scanner, the ledger's hash chain, and the evidence-report renderer.
 
 `packages/demo` holds four demo MCP servers. Every name, email, issue and file in them is invented.
+
+`packages/gateway` holds the gateway: the call pipeline, the upstream connections and the SQLite store behind the ledger.
 
 ### Policy engine
 
@@ -67,6 +72,19 @@ Each one runs over stdio, so any MCP client can launch it:
 ```sh
 node packages/demo/dist/cli.js db
 ```
+
+### Gateway
+
+The gateway connects to the upstream MCP servers, each one either a command it runs over stdio or a URL it reaches over Streamable HTTP. Agents see each tool as `server__tool`. For every call, the gateway:
+
+1. records that the call arrived
+2. asks the policy engine for a decision
+3. holds the call for a person when the rule says so, and rejects it if nobody answers in time
+4. forwards the call to the upstream server, unless it was denied or rejected
+5. scans the response, then masks credentials, redacts what the rule asks for, or withholds output that carries a prompt injection
+6. records the outcome
+
+Each step is a ledger entry: `call.received` → `call.decided` → (`approval.requested` → `approval.resolved`) → `call.completed`. An entry is written in the same SQLite transaction as the call's row, so the two never disagree. Credentials in a call's arguments are masked before they reach the ledger. A tool no upstream provides is denied. If the gateway restarts with a call in flight, that call is closed out in the ledger instead of left dangling.
 
 ## Develop
 

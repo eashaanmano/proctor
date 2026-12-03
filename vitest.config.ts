@@ -7,6 +7,8 @@ export default defineConfig({
   resolve: {
     alias: {
       '@proctor/core': src('./packages/core/src/index.ts'),
+      '@proctor/demo': src('./packages/demo/src/index.ts'),
+      '@proctor/gateway': src('./packages/gateway/src/index.ts'),
     },
   },
   test: {
