@@ -20,3 +20,5 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+      - name: Policy check
+        run: node packages/gateway/dist/cli.js policy check policies/default.yaml

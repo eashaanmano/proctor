@@ -17,6 +17,8 @@
     "typecheck": "tsc -b packages/core packages/demo packages/gateway",
     "test": "vitest run",
     "test:watch": "vitest",
+    "start": "node packages/gateway/dist/cli.js start",
+    "verify": "node packages/gateway/dist/cli.js verify",
     "clean": "node scripts/clean.mjs"
   },
   "devDependencies": {

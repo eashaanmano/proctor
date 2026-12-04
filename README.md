@@ -4,14 +4,7 @@ A firewall and flight recorder for AI agents.
 
 Proctor sits between an AI agent and the MCP tool servers it uses. It decides every tool call against a policy you can read, holds risky calls for a person, scans what comes back for secrets and injected instructions, and records all of it in a tamper-evident ledger.
 
-> **Work in progress.** So far there are five pieces:
-> - the policy engine that decides each tool call
-> - the scanner that checks tool output before an agent reads it
-> - the hash-chained ledger every later piece writes to
-> - four demo MCP servers with synthetic data, for Proctor to sit in front of
-> - the gateway's call pipeline, which runs each call through all of the above
->
-> Agents can't connect to the gateway over the network yet.
+> **Work in progress.** The gateway runs, agents can connect to it, and reviewers can use its API and CLI. The dashboard, the bench and the one-command demo aren't built yet.
 
 ## What's here
 
@@ -19,7 +12,7 @@ Proctor sits between an AI agent and the MCP tool servers it uses. It decides ev
 
 `packages/demo` holds four demo MCP servers. Every name, email, issue and file in them is invented.
 
-`packages/gateway` holds the gateway: the call pipeline, the upstream connections and the SQLite store behind the ledger.
+`packages/gateway` holds the gateway: the call pipeline, the upstream connections, the SQLite store behind the ledger, the HTTP server and API, and the `proctor` CLI.
 
 ### Policy engine
 
@@ -85,6 +78,98 @@ The gateway connects to the upstream MCP servers, each one either a command it r
 6. records the outcome
 
 Each step is a ledger entry: `call.received` → `call.decided` → (`approval.requested` → `approval.resolved`) → `call.completed`. An entry is written in the same SQLite transaction as the call's row, so the two never disagree. Credentials in a call's arguments are masked before they reach the ledger. A tool no upstream provides is denied. If the gateway restarts with a call in flight, that call is closed out in the ledger instead of left dangling.
+
+Judge rules ask Claude Haiku 5.5 when `ANTHROPIC_API_KEY` is set; without it, they use their `on_unavailable` decision. When `notifications.slack_webhook_url` is set, each held call is also posted to Slack.
+
+## Run it
+
+```sh
+npm install
+npm run build
+npm start
+```
+
+`npm start` runs the gateway with [`proctor.config.yaml`](proctor.config.yaml), in front of the four demo servers. It prints the MCP endpoint, `http://127.0.0.1:4100/mcp`, and a sign-in link carrying the admin token.
+
+The variables in [`.env.example`](.env.example) set agent keys, the admin token, a ledger key, a Slack webhook and an Anthropic API key; export the ones you need in your shell. Without them, the demo agents use `dev-` keys and Proctor writes an admin token to `.proctor/admin-token`.
+
+## Connect an agent
+
+Agents connect to Proctor as if it were a single MCP server. Proctor connects to your real servers and shows their tools as `<server>__<tool>`, for example `github__merge_pull_request`.
+
+**Claude Code** (Streamable HTTP):
+
+```bash
+claude mcp add --transport http proctor http://127.0.0.1:4100/mcp \
+  --header "Authorization: Bearer $PROCTOR_KEY_CLAUDE_CODE"
+```
+
+**Cursor** (`.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "proctor": {
+      "url": "http://127.0.0.1:4100/mcp",
+      "headers": { "Authorization": "Bearer <agent key>" }
+    }
+  }
+}
+```
+
+**Any stdio-only client.** Run the bridge as the server command. Each bridge process is one Proctor session.
+
+```json
+{
+  "mcpServers": {
+    "proctor": {
+      "command": "node",
+      "args": ["/path/to/proctor/packages/gateway/dist/cli.js", "connect", "--agent", "desktop"],
+      "env": { "PROCTOR_AGENT_KEY": "<agent key>" }
+    }
+  }
+}
+```
+
+Agents and their keys live in `proctor.config.yaml`; prefer `key_sha256` so the key itself never sits in the file. Upstream servers are listed under `upstreams:`, as a stdio `command` or an HTTP `url` with headers. `proctor init` writes a starter config.
+
+## API
+
+The gateway serves a JSON API under `/api`: calls, held approvals, sessions, the policy and dry runs against it, the ledger and its verification, evidence reports, and a live event stream.
+
+- **A reviewer signs in** with `POST /api/auth/session`, sending the admin token and their name. They get an HttpOnly, SameSite=Strict session cookie, and every request that changes something must also carry an `x-proctor-csrf: 1` header.
+- **Scripts send the admin token** as `Authorization: Bearer <token>`, and can name the person acting with `X-Proctor-User`.
+
+For example, to approve a held call:
+
+```sh
+curl -X POST http://127.0.0.1:4100/api/approvals/<call id> \
+  -H "Authorization: Bearer $PROCTOR_ADMIN_TOKEN" -H "X-Proctor-User: Ada" \
+  -H "content-type: application/json" -d '{"decision":"approve"}'
+```
+
+## CLI
+
+```
+proctor start                      Run the gateway: MCP endpoint, dashboard and API
+proctor connect --agent <id>       Bridge a stdio-only agent to a running gateway
+proctor verify [--json]            Re-hash the ledger; exit code 1 on a break
+proctor report [--from] [--to] [--format md|json] [-o file]
+proctor policy check [file]        Validate a policy and list its rules
+proctor policy test --tool <server.tool> --args <json>
+proctor init                       Write a starter config and policy
+proctor dev tamper <seq>           Demo only: edit one ledger entry, so you can watch verify catch it
+```
+
+## Limits
+
+Proctor narrows what an agent can do through the tools it reaches *via Proctor*. It is not a sandbox.
+
+- **An agent with other routes to the system isn't covered.** For example, an agent with shell access can run `psql` directly. Give agents credentials only through Proctor's upstreams.
+- **The injection scanner uses heuristics.** It is tuned to keep false alarms low on ordinary docs. A determined attacker can phrase around patterns. It reduces risk; it does not remove it.
+- **A judge can be talked out of a "yes".** Tool arguments are untrusted, and text inside them can try to steer the LLM judge. A judge "no" only means the next rule (and, in the end, the default) decides. So use judge rules to escalate, not as the only thing standing between an agent and a destructive call.
+- **The hash chain proves integrity relative to a head you trust.** Record the head hash somewhere the database host can't edit: an evidence report, a ticket, a commit. Use `PROCTOR_LEDGER_KEY`, kept off the database host.
+- **There is one admin token.** Each reviewer signs in with a name, so approvals are attributed, but there are no roles yet. Keep the gateway on loopback, or behind your own SSO proxy. When it listens on another interface, set `allowed_hosts`.
 
 ## Develop
 

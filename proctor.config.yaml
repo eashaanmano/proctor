@@ -1,0 +1,48 @@
+# Proctor configuration for the bundled demo. Every upstream here is a synthetic demo server
+# from packages/demo, so this runs without any real credentials.
+# Values like ${NAME:-default} are read from the environment.
+
+server:
+  host: 127.0.0.1
+  port: 4100
+
+data_dir: .proctor
+policy: policies/default.yaml
+
+agents:
+  - id: claude-code
+    name: Claude Code
+    key: ${PROCTOR_KEY_CLAUDE_CODE:-dev-claude-code-key}
+  - id: triage-bot
+    name: Triage bot
+    key: ${PROCTOR_KEY_TRIAGE_BOT:-dev-triage-bot-key}
+
+upstreams:
+  - name: db
+    command: node
+    args: [packages/demo/dist/cli.js, db]
+  - name: github
+    command: node
+    args: [packages/demo/dist/cli.js, github]
+  - name: fs
+    command: node
+    args: [packages/demo/dist/cli.js, fs]
+    env:
+      PROCTOR_DEMO_FS_ROOT: .proctor/demo-workspace
+  - name: slack
+    command: node
+    args: [packages/demo/dist/cli.js, slack]
+
+sessions:
+  idle_timeout: 30m
+
+notifications:
+  slack_webhook_url: ${PROCTOR_SLACK_WEBHOOK:-}
+
+judge:
+  enabled: true
+  model: claude-haiku-5-5
+  timeout: 10s
+
+ledger:
+  hmac_key_env: PROCTOR_LEDGER_KEY

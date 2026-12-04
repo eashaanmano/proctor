@@ -1,8 +1,12 @@
 export * from './api-types.js';
 export { ApprovalBroker } from './approvals.js';
+export { runBridge } from './bridge.js';
 export { ConfigError, ConfigSchema, interpolateEnv, loadConfigFile, parseConfig, publicUrl, type ProctorConfig, type ProctorConfigInput } from './config.js';
 export { Gateway, VERSION, type GatewayOptions } from './gateway.js';
+export { AnthropicJudge } from './judge.js';
+export { AgentDirectory, SERVER_INSTRUCTIONS } from './mcp-endpoint.js';
 export { CallPipeline, type IncomingCall } from './pipeline.js';
 export { PolicyLoadError, PolicyManager } from './policy-manager.js';
+export { buildEvidence } from './report.js';
 export { Store } from './store.js';
 export { TOOL_SEPARATOR, UpstreamManager, type UpstreamSpec, type UpstreamTool } from './upstreams.js';

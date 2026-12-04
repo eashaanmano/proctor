@@ -1,9 +1,11 @@
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { createInProcessTransport, DEMO_SERVER_KINDS } from '@proctor/demo';
 import { Gateway, parseConfig } from '@proctor/gateway';
 
 const POLICY = fileURLToPath(new URL('../../../policies/default.yaml', import.meta.url));
+const ADMIN = 'test-admin-token-0123456789';
 const KEY = 'test-claude-code-key';
 
 function makeGateway(): Gateway {
@@ -24,6 +26,7 @@ function makeGateway(): Gateway {
     config,
     inMemory: true,
     judge: null,
+    adminToken: ADMIN,
     upstreams: DEMO_SERVER_KINDS.map((kind) => ({ name: kind, timeoutMs: 10_000, transport: () => createInProcessTransport(kind) })),
   });
 }
@@ -109,5 +112,80 @@ describe('call pipeline', () => {
 
   it('keeps the chain verifiable after all of the above', () => {
     expect(gw.store.verify()).toMatchObject({ ok: true });
+  });
+});
+
+describe('HTTP surface', () => {
+  let gw: Gateway;
+  let url: string;
+  beforeAll(async () => {
+    gw = makeGateway();
+    await gw.prepare();
+    url = await gw.listen();
+  });
+  afterAll(() => gw.close());
+
+  it('rejects agents without a valid key', async () => {
+    const res = await fetch(`${url}/mcp`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+    expect(res.status).toBe(401);
+    const bad = await fetch(`${url}/mcp`, { method: 'POST', headers: { authorization: 'Bearer nope', 'content-type': 'application/json' }, body: '{}' });
+    expect(bad.status).toBe(401);
+  });
+
+  it('serves the proxied tools to a real MCP client and enforces policy', async () => {
+    const client = new Client({ name: 'test-agent', version: '1.0.0' });
+    await client.connect(
+      new StreamableHTTPClientTransport(new URL(`${url}/mcp`), { requestInit: { headers: { Authorization: `Bearer ${KEY}` } } }),
+    );
+    const { tools } = await client.listTools();
+    expect(tools.map((t) => t.name)).toEqual(expect.arrayContaining(['db__query', 'github__get_issue', 'fs__read_file', 'slack__post_message']));
+    const ok = await client.callTool({ name: 'fs__read_file', arguments: { path: 'README.md' } });
+    expect(ok.isError).toBeFalsy();
+    const denied = await client.callTool({ name: 'fs__read_file', arguments: { path: '.env' } });
+    expect(denied.isError).toBe(true);
+    await client.close();
+    const latest = gw.store.listCalls({ limit: 2 }).items;
+    expect(latest.map((c) => c.agentId)).toEqual(['claude-code', 'claude-code']);
+  });
+
+  it('keeps the API behind sign-in and CSRF checks', async () => {
+    expect((await fetch(`${url}/api/overview`)).status).toBe(401);
+    const login = await fetch(`${url}/api/auth/session`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ token: ADMIN, name: 'Ada' }),
+    });
+    expect(login.status).toBe(200);
+    const cookie = login.headers.get('set-cookie')!.split(';')[0]!;
+    expect(login.headers.get('set-cookie')).toMatch(/HttpOnly; SameSite=Strict/);
+    const overview = await fetch(`${url}/api/overview`, { headers: { cookie } });
+    expect(overview.status).toBe(200);
+    const body = (await overview.json()) as { totals: { calls: number }; upstreams: unknown[] };
+    expect(body.upstreams).toHaveLength(4);
+    const noCsrf = await fetch(`${url}/api/ledger/verify`, { method: 'POST', headers: { cookie } });
+    expect(noCsrf.status).toBe(403);
+    const verified = await fetch(`${url}/api/ledger/verify`, { method: 'POST', headers: { cookie, 'x-proctor-csrf': '1' } });
+    expect(((await verified.json()) as { ok: boolean }).ok).toBe(true);
+    const wrong = await fetch(`${url}/api/auth/session`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ token: 'wrong-token', name: 'Mallory' }),
+    });
+    expect(wrong.status).toBe(401);
+  });
+
+  it('answers a dry run from the policy without calling the tool', async () => {
+    const res = await fetch(`${url}/api/policy/test`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${ADMIN}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ tool: 'db.query', args: { sql: 'TRUNCATE orders' } }),
+    });
+    expect(await res.json()).toMatchObject({ decision: 'deny', ruleId: 'sql-drop-truncate', toolKnown: true });
+  });
+
+  it('exports an evidence report', async () => {
+    const res = await fetch(`${url}/api/report?format=md`, { headers: { authorization: `Bearer ${ADMIN}` } });
+    expect(res.headers.get('content-disposition')).toMatch(/proctor-evidence-/);
+    expect(await res.text()).toMatch(/# Proctor evidence report/);
   });
 });

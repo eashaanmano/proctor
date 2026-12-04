@@ -67,7 +67,7 @@ Write regexes in single-quoted YAML strings so backslashes stay literal.
 
 ### Rate limits
 
-`rate` counts calls per agent that reach the rule within a sliding window. The rule matches from the call that exceeds `max`. Because rules are checked in order, put rate-limit rules first. Dry runs don't count.
+`rate` counts calls per agent that reach the rule within a sliding window. The rule matches from the call that exceeds `max`. Because rules are checked in order, put rate-limit rules first. Dry runs from the dashboard and `proctor policy test` don't count.
 
 ### Judge rules
 
