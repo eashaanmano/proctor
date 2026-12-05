@@ -1,0 +1,16 @@
+{
+  "name": "@proctor/bench",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Proctor Bench: scripted attacks and benign calls run against a Proctor policy to measure block rate and false-alarm rate.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "proctor-bench": "./dist/cli.js"
+  },
+  "dependencies": {
+    "@proctor/core": "0.1.0",
+    "@proctor/demo": "0.1.0",
+    "@proctor/gateway": "0.1.0"
+  }
+}

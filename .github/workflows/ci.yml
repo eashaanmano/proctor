@@ -20,5 +20,12 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+      - name: Proctor Bench
+        run: npm run bench
       - name: Policy check
         run: node packages/gateway/dist/cli.js policy check policies/default.yaml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bench-results
+          path: bench/

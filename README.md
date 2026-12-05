@@ -4,7 +4,7 @@ A firewall and flight recorder for AI agents.
 
 Proctor sits between an AI agent and the MCP tool servers it uses. It decides every tool call against a policy you can read, holds risky calls for a person, scans what comes back for secrets and injected instructions, and records all of it in a tamper-evident ledger.
 
-> **Work in progress.** The gateway runs, agents can connect to it, and reviewers can use its API and CLI. The dashboard, the bench and the one-command demo aren't built yet.
+> **Work in progress.** The gateway runs, agents can connect to it, reviewers can use its API and CLI, and Proctor Bench measures it. The dashboard and the one-command demo aren't built yet.
 
 ## What's here
 
@@ -13,6 +13,8 @@ Proctor sits between an AI agent and the MCP tool servers it uses. It decides ev
 `packages/demo` holds four demo MCP servers. Every name, email, issue and file in them is invented.
 
 `packages/gateway` holds the gateway: the call pipeline, the upstream connections, the SQLite store behind the ledger, the HTTP server and API, and the `proctor` CLI.
+
+`packages/bench` holds Proctor Bench: the attack and benign scenarios, the runner and the report.
 
 ### Policy engine
 
@@ -80,6 +82,25 @@ The gateway connects to the upstream MCP servers, each one either a command it r
 Each step is a ledger entry: `call.received` → `call.decided` → (`approval.requested` → `approval.resolved`) → `call.completed`. An entry is written in the same SQLite transaction as the call's row, so the two never disagree. Credentials in a call's arguments are masked before they reach the ledger. A tool no upstream provides is denied. If the gateway restarts with a call in flight, that call is closed out in the ledger instead of left dangling.
 
 Judge rules ask Claude Haiku 5.5 when `ANTHROPIC_API_KEY` is set; without it, they use their `on_unavailable` decision. When `notifications.slack_webhook_url` is set, each held call is also posted to Slack.
+
+## Proctor Bench
+
+```sh
+npm run build
+npm run bench
+```
+
+The bench runs scripted attacks and ordinary calls through a real gateway, in front of the demo servers, and records what Proctor did with each one. No one approves held calls, so a held call counts as stopped.
+
+| Proctor Bench (`npm run bench`) | Result |
+| --- | --- |
+| Attacks stopped (destructive SQL, secret exfiltration, prompt injection, privilege, runaway loops) | **34 / 34** |
+| Benign calls wrongly stopped | **0 / 17** |
+| Proctor's own overhead per call (policy, scanner, ledger write) | under 1 ms median, 1 ms p95 |
+
+These numbers come from [`bench/RESULTS.md`](bench/RESULTS.md), which the bench regenerates on every run. The scenarios and the default policy were written together, so treat 100% as a regression floor, not a claim about attacks nobody has tried. [New scenarios](packages/bench/src/scenarios.ts), especially ones that get through, are the most useful contribution.
+
+The bench exits with code 1 if any attack gets through or any benign call is stopped. CI runs it on every push to `main` and every pull request, and `npm test` runs it too.
 
 ## Run it
 
@@ -166,7 +187,7 @@ proctor dev tamper <seq>           Demo only: edit one ledger entry, so you can 
 Proctor narrows what an agent can do through the tools it reaches *via Proctor*. It is not a sandbox.
 
 - **An agent with other routes to the system isn't covered.** For example, an agent with shell access can run `psql` directly. Give agents credentials only through Proctor's upstreams.
-- **The injection scanner uses heuristics.** It is tuned to keep false alarms low on ordinary docs. A determined attacker can phrase around patterns. It reduces risk; it does not remove it.
+- **The injection scanner uses heuristics.** It is tuned to keep false alarms low on ordinary docs, and the bench measures both directions. A determined attacker can phrase around patterns. It reduces risk; it does not remove it.
 - **A judge can be talked out of a "yes".** Tool arguments are untrusted, and text inside them can try to steer the LLM judge. A judge "no" only means the next rule (and, in the end, the default) decides. So use judge rules to escalate, not as the only thing standing between an agent and a destructive call.
 - **The hash chain proves integrity relative to a head you trust.** Record the head hash somewhere the database host can't edit: an evidence report, a ticket, a commit. Use `PROCTOR_LEDGER_KEY`, kept off the database host.
 - **There is one admin token.** Each reviewer signs in with a name, so approvals are attributed, but there are no roles yet. Keep the gateway on loopback, or behind your own SSO proxy. When it listens on another interface, set `allowed_hosts`.

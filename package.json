@@ -7,17 +7,19 @@
   "workspaces": [
     "packages/core",
     "packages/demo",
-    "packages/gateway"
+    "packages/gateway",
+    "packages/bench"
   ],
   "engines": {
     "node": ">=22.13"
   },
   "scripts": {
-    "build": "tsc -b packages/core packages/demo packages/gateway",
-    "typecheck": "tsc -b packages/core packages/demo packages/gateway",
+    "build": "tsc -b packages/core packages/demo packages/gateway packages/bench",
+    "typecheck": "tsc -b packages/core packages/demo packages/gateway packages/bench",
     "test": "vitest run",
     "test:watch": "vitest",
     "start": "node packages/gateway/dist/cli.js start",
+    "bench": "node packages/bench/dist/cli.js",
     "verify": "node packages/gateway/dist/cli.js verify",
     "clean": "node scripts/clean.mjs"
   },
