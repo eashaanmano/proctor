@@ -1,0 +1,73 @@
+:root {
+  /* Ground and ink: enamel sign white, sign black. */
+  --ink: #14140f;
+  --ink-2: #3a3933;
+  --ink-3: #5e5c55;
+  --ground: #f5f4ef;
+  --plate: #ffffff;
+  --plate-2: #fbfaf6;
+  --rule: #dddbd2;
+  --rule-2: #c9c6bb;
+  --wash: #eceae3;
+
+  /* Safety colours: spent only on decisions and the controls that make them. */
+  --caution: #ffc72c; /* held for a person */
+  --caution-ink: #14140f;
+  --caution-wash: #fff4d1;
+  --danger: #c8102e; /* denied, rejected, timed out */
+  --danger-ink: #ffffff;
+  --danger-wash: #fbe7ea;
+  --danger-text: #a50d26;
+  --safe: #00843d; /* allowed, approved */
+  --safe-ink: #ffffff;
+  --safe-wash: #e3f3ea;
+  --safe-text: #006b32;
+  --notice: #0057b8; /* redacted */
+  --notice-ink: #ffffff;
+  --notice-wash: #e4eef9;
+  --notice-text: #004a9c;
+  --warning: #ff6a13; /* output withheld by the scanner */
+  --warning-ink: #14140f;
+  --warning-wash: #ffeadb;
+
+  /* The nav rail: a black sign plate. */
+  --rail: #14140f;
+  --rail-ink: #f5f4ef;
+  --rail-ink-2: #b3b1a8;
+  --rail-rule: #2c2b25;
+
+  /* Type */
+  --font-ui: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sign: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --text-xs: 0.75rem; /* 12 */
+  --text-sm: 0.8125rem; /* 13 */
+  --text-md: 0.9375rem; /* 15 */
+  --text-lg: 1.125rem; /* 18 */
+  --text-xl: 1.5rem; /* 24 */
+  --text-2xl: 2rem; /* 32 */
+  --text-3xl: 2.75rem; /* 44 */
+
+  /* Space: a 4px grid. */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+
+  --radius: 3px;
+  --radius-lg: 5px;
+  --rail-w: 232px;
+
+  --shadow-plate: 0 1px 0 rgba(20, 20, 15, 0.04), 0 2px 6px -2px rgba(20, 20, 15, 0.1);
+  --shadow-lift: 0 2px 4px -1px rgba(20, 20, 15, 0.08), 0 12px 28px -10px rgba(20, 20, 15, 0.28);
+  --focus: 0 0 0 2px var(--plate), 0 0 0 4px var(--ink);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}

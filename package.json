@@ -8,17 +8,20 @@
     "packages/core",
     "packages/demo",
     "packages/gateway",
-    "packages/bench"
+    "packages/bench",
+    "apps/dashboard"
   ],
   "engines": {
     "node": ">=22.13"
   },
   "scripts": {
-    "build": "tsc -b packages/core packages/demo packages/gateway packages/bench",
-    "typecheck": "tsc -b packages/core packages/demo packages/gateway packages/bench",
+    "build": "tsc -b packages/core packages/demo packages/gateway packages/bench && npm run build -w @proctor/dashboard",
+    "build:server": "tsc -b packages/core packages/demo packages/gateway packages/bench",
+    "typecheck": "tsc -b packages/core packages/demo packages/gateway packages/bench && npm run typecheck -w @proctor/dashboard",
     "test": "vitest run",
     "test:watch": "vitest",
     "start": "node packages/gateway/dist/cli.js start",
+    "dev:dashboard": "npm run dev -w @proctor/dashboard",
     "bench": "node packages/bench/dist/cli.js",
     "verify": "node packages/gateway/dist/cli.js verify",
     "clean": "node scripts/clean.mjs"

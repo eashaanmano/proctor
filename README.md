@@ -4,7 +4,7 @@ A firewall and flight recorder for AI agents.
 
 Proctor sits between an AI agent and the MCP tool servers it uses. It decides every tool call against a policy you can read, holds risky calls for a person, scans what comes back for secrets and injected instructions, and records all of it in a tamper-evident ledger.
 
-> **Work in progress.** The gateway runs, agents can connect to it, reviewers can use its API and CLI, and Proctor Bench measures it. The dashboard and the one-command demo aren't built yet.
+> **Work in progress.** The gateway runs, agents can connect to it, Proctor Bench measures it, and the dashboard covers the live feed, approvals and the ledger. Session replay, the policy and report screens, and the one-command demo aren't built yet.
 
 ## What's here
 
@@ -15,6 +15,8 @@ Proctor sits between an AI agent and the MCP tool servers it uses. It decides ev
 `packages/gateway` holds the gateway: the call pipeline, the upstream connections, the SQLite store behind the ledger, the HTTP server and API, and the `proctor` CLI.
 
 `packages/bench` holds Proctor Bench: the attack and benign scenarios, the runner and the report.
+
+`apps/dashboard` holds the dashboard: React 19 and Vite, with hand-written CSS and no component library.
 
 ### Policy engine
 
@@ -110,7 +112,7 @@ npm run build
 npm start
 ```
 
-`npm start` runs the gateway with [`proctor.config.yaml`](proctor.config.yaml), in front of the four demo servers. It prints the MCP endpoint, `http://127.0.0.1:4100/mcp`, and a sign-in link carrying the admin token.
+`npm start` runs the gateway with [`proctor.config.yaml`](proctor.config.yaml), in front of the four demo servers. It prints the MCP endpoint, `http://127.0.0.1:4100/mcp`, and a dashboard link carrying the admin token. Open the link and enter your name; approvals you make are recorded under it.
 
 The variables in [`.env.example`](.env.example) set agent keys, the admin token, a ledger key, a Slack webhook and an Anthropic API key; export the ones you need in your shell. Without them, the demo agents use `dev-` keys and Proctor writes an admin token to `.proctor/admin-token`.
 
@@ -154,9 +156,28 @@ claude mcp add --transport http proctor http://127.0.0.1:4100/mcp \
 
 Agents and their keys live in `proctor.config.yaml`; prefer `key_sha256` so the key itself never sits in the file. Upstream servers are listed under `upstreams:`, as a stdio `command` or an HTTP `url` with headers. `proctor init` writes a starter config.
 
+## The dashboard
+
+Each screen has one job:
+
+| Screen | Job |
+| --- | --- |
+| **Live** | Decide held calls, watch the feed, open any row to see why Proctor decided what it did |
+| **Approvals** | The full queue, and recent decisions with who made them |
+| **Ledger** | Verify the chain, browse entries, see the head hash |
+
+The design language is safety signage. Signal colours appear only where a decision is shown or made: yellow for held, red for denied, green for allowed, blue for redacted, orange for withheld. Every colour comes with a pictogram and a word, so status never depends on colour alone.
+
+Keyboard shortcuts:
+
+- `A` / `R`: approve or reject the active held call
+- `[` / `]`: switch between held calls
+- `J` / `K`: move through the feed; `Enter` opens a row
+- `/`: search
+
 ## API
 
-The gateway serves a JSON API under `/api`: calls, held approvals, sessions, the policy and dry runs against it, the ledger and its verification, evidence reports, and a live event stream.
+The dashboard runs on a JSON API under `/api`, which scripts can use too: calls, held approvals, sessions, the policy and dry runs against it, the ledger and its verification, evidence reports, and a live event stream.
 
 - **A reviewer signs in** with `POST /api/auth/session`, sending the admin token and their name. They get an HttpOnly, SameSite=Strict session cookie, and every request that changes something must also carry an `x-proctor-csrf: 1` header.
 - **Scripts send the admin token** as `Authorization: Bearer <token>`, and can name the person acting with `X-Proctor-User`.
@@ -201,6 +222,8 @@ npm install
 npm run build
 npm test
 ```
+
+To work on the dashboard, run the gateway with `npm start`, then `npm run dev:dashboard`: a Vite dev server on port 5173 that proxies `/api` and `/mcp` to the gateway.
 
 ## License
 
