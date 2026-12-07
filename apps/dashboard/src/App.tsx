@@ -10,6 +10,10 @@ import { ApprovalsScreen } from './screens/Approvals';
 import { CallDetailScreen } from './screens/CallDetail';
 import { LedgerScreen } from './screens/Ledger';
 import { LiveScreen } from './screens/Live';
+import { PolicyScreen } from './screens/Policy';
+import { ReplayScreen } from './screens/Replay';
+import { ReportsScreen } from './screens/Reports';
+import { SessionsScreen } from './screens/Sessions';
 import { SignIn } from './screens/SignIn';
 
 type Auth = { state: 'checking' } | { state: 'out' } | { state: 'in'; name: string } | { state: 'down'; message: string };
@@ -78,7 +82,11 @@ function Routes() {
   if (path === '/') return <LiveScreen />;
   if (path === '/approvals') return <ApprovalsScreen />;
   if ((params = match('/calls/:id', path))) return <CallDetailScreen key={params.id} id={params.id!} />;
+  if (path === '/sessions') return <SessionsScreen />;
+  if ((params = match('/sessions/:id', path))) return <ReplayScreen key={params.id} id={params.id!} />;
+  if (path === '/policy') return <PolicyScreen />;
   if (path === '/ledger') return <LedgerScreen />;
+  if (path === '/reports') return <ReportsScreen />;
   return (
     <div className="screen">
       <Notice action={<Link to="/">Go to Live</Link>}>There’s no page at {path}.</Notice>

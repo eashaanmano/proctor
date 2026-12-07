@@ -55,7 +55,7 @@ export function CallDetailScreen({ id }: { id: string }) {
         lede={
           <>
             {data.agentName} · {stamp(data.receivedAt)} · session{' '}
-            {data.sessionId.replace(/^ses_/, '')}
+            <Link to={`/sessions/${encodeURIComponent(data.sessionId)}`}>{data.sessionId.replace(/^ses_/, '')}</Link>
           </>
         }
       />
@@ -132,7 +132,7 @@ export function CallDetailScreen({ id }: { id: string }) {
             <dd>{data.decision ? DECISION_WORD[data.decision] : 'Pending'}</dd>
             <dt>Rule</dt>
             <dd>
-              {data.ruleId ?? 'Policy default'}
+              {data.ruleId ? <Link to={`/policy#rule-${data.ruleId}`}>{data.ruleId}</Link> : 'Policy default'}
             </dd>
             <dt>Risk</dt>
             <dd>

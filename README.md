@@ -4,7 +4,7 @@ A firewall and flight recorder for AI agents.
 
 Proctor sits between an AI agent and the MCP tool servers it uses. It decides every tool call against a policy you can read, holds risky calls for a person, scans what comes back for secrets and injected instructions, and records all of it in a tamper-evident ledger.
 
-> **Work in progress.** The gateway runs, agents can connect to it, Proctor Bench measures it, and the dashboard covers the live feed, approvals and the ledger. Session replay, the policy and report screens, and the one-command demo aren't built yet.
+> **Work in progress.** The gateway, the dashboard and Proctor Bench are done. The one-command demo isn't built yet.
 
 ## What's here
 
@@ -164,7 +164,10 @@ Each screen has one job:
 | --- | --- |
 | **Live** | Decide held calls, watch the feed, open any row to see why Proctor decided what it did |
 | **Approvals** | The full queue, and recent decisions with who made them |
+| **Sessions** | Replay any agent session call by call, with a scrubber and play controls |
+| **Policy** | The rules, their hits in the last 24 hours, and a dry-run panel |
 | **Ledger** | Verify the chain, browse entries, see the head hash |
+| **Reports** | Export evidence for a period |
 
 The design language is safety signage. Signal colours appear only where a decision is shown or made: yellow for held, red for denied, green for allowed, blue for redacted, orange for withheld. Every colour comes with a pictogram and a word, so status never depends on colour alone.
 
@@ -174,6 +177,7 @@ Keyboard shortcuts:
 - `[` / `]`: switch between held calls
 - `J` / `K`: move through the feed; `Enter` opens a row
 - `/`: search
+- `Space` and arrow keys: control a session replay
 
 ## API
 

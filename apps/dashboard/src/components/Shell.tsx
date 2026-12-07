@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Activity, Hand, Link2, LogOut } from 'lucide-react';
+import { Activity, FileText, Hand, History, Link2, LogOut, ScrollText } from 'lucide-react';
 import { ago, num } from '../lib/format';
 import { useNow } from '../lib/hooks';
 import { useLive } from '../lib/live';
@@ -9,7 +9,10 @@ import { Pictogram } from './Pictogram';
 const NAV = [
   { to: '/', label: 'Live', icon: Activity, match: (p: string) => p === '/' || p.startsWith('/calls') },
   { to: '/approvals', label: 'Approvals', icon: Hand, match: (p: string) => p.startsWith('/approvals') },
+  { to: '/sessions', label: 'Sessions', icon: History, match: (p: string) => p.startsWith('/sessions') },
+  { to: '/policy', label: 'Policy', icon: ScrollText, match: (p: string) => p.startsWith('/policy') },
   { to: '/ledger', label: 'Ledger', icon: Link2, match: (p: string) => p.startsWith('/ledger') },
+  { to: '/reports', label: 'Reports', icon: FileText, match: (p: string) => p.startsWith('/reports') },
 ];
 
 export function Shell({ user, onSignOut, children }: { user: string; onSignOut: () => void; children: ReactNode }) {
