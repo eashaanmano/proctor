@@ -1,0 +1,675 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T17:52:43.440Z",
+  "title": "Design System: Proctor",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Sign Black",
+        "canonical": "#14140F",
+        "oklch": "oklch(18.9% 0.010 107.3)",
+        "purpose": "Text, page-title and sign borders, the Approve button, filled risk segments; also the rail plate.",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#252523",
+          "#42423F",
+          "#61625C",
+          "#83837C",
+          "#A5A5A0",
+          "#C9C9C5",
+          "#EFEFEC"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink Two",
+        "canonical": "#3A3933",
+        "oklch": "oklch(34.4% 0.010 99.2)",
+        "purpose": "Secondary text, field labels, primary hover.",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#252523",
+          "#43423E",
+          "#62615C",
+          "#84827C",
+          "#A6A59F",
+          "#CAC9C5",
+          "#EFEEEB"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink Three",
+        "canonical": "#5E5C55",
+        "oklch": "oklch(47.4% 0.011 93.7)",
+        "purpose": "Tertiary text, column heads, ledes, meta.",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#262522",
+          "#43423E",
+          "#63615B",
+          "#84827B",
+          "#A7A59F",
+          "#CAC9C4",
+          "#EFEEEB"
+        ]
+      },
+      "ground": {
+        "role": "primary",
+        "displayName": "Sign White",
+        "canonical": "#F5F4EF",
+        "oklch": "oklch(96.7% 0.007 97.4)",
+        "purpose": "Page ground; rail text and current-item fill.",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#252523",
+          "#42423F",
+          "#62615E",
+          "#83827E",
+          "#A6A5A1",
+          "#CAC9C6",
+          "#EFEEEC"
+        ]
+      },
+      "plate": {
+        "role": "neutral",
+        "displayName": "Plate White",
+        "canonical": "#FFFFFF",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "purpose": "Signs, tables, inputs, the stat strip; text on danger, safe, notice.",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "plate-2": {
+        "role": "neutral",
+        "displayName": "Warm Plate",
+        "canonical": "#FBFAF6",
+        "oklch": "oklch(98.5% 0.005 95.1)",
+        "purpose": "Sticky table heads, hovered and open rows.",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#252524",
+          "#424240",
+          "#62615E",
+          "#83827F",
+          "#A6A5A2",
+          "#CAC9C7",
+          "#EFEEED"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#DDDBD2",
+        "oklch": "oklch(89.0% 0.012 96.4)",
+        "purpose": "1px plate borders and row dividers.",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#262522",
+          "#43423D",
+          "#63615B",
+          "#84827A",
+          "#A7A59E",
+          "#CAC9C4",
+          "#EFEEEB"
+        ]
+      },
+      "rule-2": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "#C9C6BB",
+        "oklch": "oklch(82.6% 0.015 94.2)",
+        "purpose": "Control borders, empty risk segments, keycaps.",
+        "tonalRamp": [
+          "#0C0B09",
+          "#262521",
+          "#44423C",
+          "#636159",
+          "#858278",
+          "#A7A59D",
+          "#CBC9C2",
+          "#F0EEEA"
+        ]
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "Wash",
+        "canonical": "#ECEAE3",
+        "oklch": "oklch(93.7% 0.010 93.6)",
+        "purpose": "Quiet hover, tool chips, running state, fresh-row flash.",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#262523",
+          "#43423E",
+          "#63615C",
+          "#84827C",
+          "#A6A5A0",
+          "#CAC9C5",
+          "#EFEEEB"
+        ]
+      },
+      "caution": {
+        "role": "secondary",
+        "displayName": "Caution Yellow",
+        "canonical": "#FFC72C",
+        "oklch": "oklch(85.7% 0.165 86.5)",
+        "purpose": "Held for a person: CAUTION bands, held marks, approvals count.",
+        "tonalRamp": [
+          "#130900",
+          "#342100",
+          "#5A3C00",
+          "#835900",
+          "#AD7800",
+          "#C99E30",
+          "#E6C57B",
+          "#FFECBA"
+        ]
+      },
+      "caution-wash": {
+        "role": "secondary",
+        "displayName": "Caution Wash",
+        "canonical": "#FFF4D1",
+        "oklch": "oklch(96.7% 0.047 92.6)",
+        "purpose": "Held row tint in the live table.",
+        "tonalRamp": [
+          "#0D0B06",
+          "#28251A",
+          "#474230",
+          "#696148",
+          "#8C8263",
+          "#ADA58B",
+          "#CFC9B5",
+          "#F3EEE0"
+        ]
+      },
+      "danger": {
+        "role": "secondary",
+        "displayName": "Danger Red",
+        "canonical": "#C8102E",
+        "oklch": "oklch(53.0% 0.207 22.3)",
+        "purpose": "Denied, rejected, timed out: DANGER bands, deny marks, Reject border, stopped bars.",
+        "tonalRamp": [
+          "#1C0203",
+          "#480A0F",
+          "#79171F",
+          "#AD2631",
+          "#E33945",
+          "#FC7574",
+          "#FFA7A4",
+          "#FFD8D4"
+        ]
+      },
+      "danger-text": {
+        "role": "secondary",
+        "displayName": "Danger Text",
+        "canonical": "#A50D26",
+        "oklch": "oklch(46.1% 0.179 21.9)",
+        "purpose": "AA red for words on light plates; urgent countdown.",
+        "tonalRamp": [
+          "#1A0304",
+          "#441013",
+          "#722225",
+          "#A43439",
+          "#D84A50",
+          "#F17D7C",
+          "#FFADA9",
+          "#FFDCD8"
+        ]
+      },
+      "danger-wash": {
+        "role": "secondary",
+        "displayName": "Danger Wash",
+        "canonical": "#FBE7EA",
+        "oklch": "oklch(94.5% 0.022 7.2)",
+        "purpose": "Reject hover, broken-integrity plate.",
+        "tonalRamp": [
+          "#0D0A0B",
+          "#292324",
+          "#493F41",
+          "#6B5D5F",
+          "#8F7D80",
+          "#B0A1A3",
+          "#D2C6C7",
+          "#F4ECED"
+        ]
+      },
+      "safe": {
+        "role": "secondary",
+        "displayName": "Safe Green",
+        "canonical": "#00843D",
+        "oklch": "oklch(53.6% 0.146 150.6)",
+        "purpose": "Allowed and approved: green outcome bands, allow marks.",
+        "tonalRamp": [
+          "#010F04",
+          "#062D14",
+          "#114F27",
+          "#1D743B",
+          "#2E9A52",
+          "#6BBA7F",
+          "#9FDAAC",
+          "#D2FBDA"
+        ]
+      },
+      "safe-text": {
+        "role": "secondary",
+        "displayName": "Safe Text",
+        "canonical": "#006B32",
+        "oklch": "oklch(46.2% 0.124 151.2)",
+        "purpose": "Approved verdict words on plates.",
+        "tonalRamp": [
+          "#020F05",
+          "#0D2C17",
+          "#1C4D2C",
+          "#2D7143",
+          "#41975C",
+          "#75B785",
+          "#A6D8B1",
+          "#D6F9DD"
+        ]
+      },
+      "safe-wash": {
+        "role": "secondary",
+        "displayName": "Safe Wash",
+        "canonical": "#E3F3EA",
+        "oklch": "oklch(95.0% 0.021 161.5)",
+        "purpose": "Light safe tint.",
+        "tonalRamp": [
+          "#090C0A",
+          "#212624",
+          "#3C4440",
+          "#59645E",
+          "#78867E",
+          "#9CA8A2",
+          "#C2CCC6",
+          "#EAF0ED"
+        ]
+      },
+      "notice": {
+        "role": "secondary",
+        "displayName": "Notice Blue",
+        "canonical": "#0057B8",
+        "oklch": "oklch(47.4% 0.169 257.2)",
+        "purpose": "Redacted: NOTICE bands, redact marks.",
+        "tonalRamp": [
+          "#020B1D",
+          "#0A2448",
+          "#174179",
+          "#2660AE",
+          "#3881E4",
+          "#6CA6F8",
+          "#9ECCFF",
+          "#D1F1FF"
+        ]
+      },
+      "notice-text": {
+        "role": "secondary",
+        "displayName": "Notice Text",
+        "canonical": "#004A9C",
+        "oklch": "oklch(42.2% 0.148 256.7)",
+        "purpose": "Redaction words on plates.",
+        "tonalRamp": [
+          "#030B1A",
+          "#0E2544",
+          "#1E4273",
+          "#2F61A5",
+          "#4382D8",
+          "#74A7EE",
+          "#A4CCFF",
+          "#D4F1FF"
+        ]
+      },
+      "notice-wash": {
+        "role": "secondary",
+        "displayName": "Notice Wash",
+        "canonical": "#E4EEF9",
+        "oklch": "oklch(94.5% 0.018 250.6)",
+        "purpose": "Light notice tint.",
+        "tonalRamp": [
+          "#0A0B0D",
+          "#222529",
+          "#3E4348",
+          "#5B626A",
+          "#7B838D",
+          "#9EA6AE",
+          "#C4CAD0",
+          "#EBEFF4"
+        ]
+      },
+      "warning": {
+        "role": "secondary",
+        "displayName": "Warning Orange",
+        "canonical": "#FF6A13",
+        "oklch": "oklch(70.1% 0.200 43.7)",
+        "purpose": "Output withheld: WARNING bands, blocked marks, medium severity.",
+        "tonalRamp": [
+          "#1B0300",
+          "#451100",
+          "#752200",
+          "#A83500",
+          "#DC4B00",
+          "#F57F4A",
+          "#FFAF88",
+          "#FFDDC2"
+        ]
+      },
+      "warning-wash": {
+        "role": "secondary",
+        "displayName": "Warning Wash",
+        "canonical": "#FFEADB",
+        "oklch": "oklch(95.0% 0.030 57.9)",
+        "purpose": "Light warning tint.",
+        "tonalRamp": [
+          "#0E0A08",
+          "#2A241F",
+          "#4A4038",
+          "#6D5E53",
+          "#917E71",
+          "#B1A296",
+          "#D3C6BE",
+          "#F5EDE6"
+        ]
+      },
+      "rail-ink-2": {
+        "role": "neutral",
+        "displayName": "Rail Grey",
+        "canonical": "#B3B1A8",
+        "oklch": "oklch(75.9% 0.013 96.5)",
+        "purpose": "Unselected nav text and status on the black rail.",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#262522",
+          "#43423D",
+          "#63615B",
+          "#84827A",
+          "#A7A59E",
+          "#CAC9C4",
+          "#EFEEEA"
+        ]
+      },
+      "rail-rule": {
+        "role": "neutral",
+        "displayName": "Rail Rule",
+        "canonical": "#2C2B25",
+        "oklch": "oklch(28.8% 0.011 99.3)",
+        "purpose": "Dividers on the black rail.",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#252523",
+          "#43423E",
+          "#62615C",
+          "#84837B",
+          "#A6A59F",
+          "#CAC9C4",
+          "#EFEEEB"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles on the 2px ink rule; 36px at 900px and below."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Stat-strip values; the same face sets the 28px countdown and 24px integrity headline."
+      },
+      "signal": {
+        "displayName": "Signal Word",
+        "purpose": "CAUTION, DANGER, WARNING, NOTICE or the outcome on a sign band, uppercase."
+      },
+      "headline": {
+        "displayName": "Section Title",
+        "purpose": "Uppercase section titles: Needs you, Calls, Why."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running UI in Barlow; ledes to 72ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase condensed column heads, stat and fact labels, decision marks."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Arguments, hashes, rule ids, tool keys, JSON; ligatures off."
+      }
+    },
+    "shadows": [
+      {
+        "name": "plate",
+        "value": "0 1px 0 rgba(20, 20, 15, 0.04), 0 2px 6px -2px rgba(20, 20, 15, 0.1)",
+        "purpose": "A held CAUTION sign at rest."
+      },
+      {
+        "name": "lift",
+        "value": "0 2px 4px -1px rgba(20, 20, 15, 0.08), 0 12px 28px -10px rgba(20, 20, 15, 0.28)",
+        "purpose": "The active sign, toasts, the sign-in plate."
+      },
+      {
+        "name": "focus",
+        "value": "0 0 0 2px #FFFFFF, 0 0 0 4px #14140F",
+        "purpose": "Global focus ring; inverted to rail-ink on the rail."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Expo-out ease for the sign reveal, fresh row, toasts and sign shadow."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Defined token; symmetric ease."
+      },
+      {
+        "name": "sign-reveal",
+        "value": "360ms ease-out; clip-path inset(-6px -24px calc(100% - 50px) -24px) to inset(-6px -24px -40px -24px)",
+        "purpose": "The band is up from frame one and the panel unrolls under it; only signs posted while the board is open."
+      },
+      {
+        "name": "fresh",
+        "value": "2.4s ease-out; wash background to transparent",
+        "purpose": "New row in the live calls table."
+      },
+      {
+        "name": "hover",
+        "value": "120ms background-color, color, border-color",
+        "purpose": "Control and nav hover."
+      },
+      {
+        "name": "press",
+        "value": "80ms translateY(1px)",
+        "purpose": "Button press."
+      },
+      {
+        "name": "tick",
+        "value": "1s steps(1) infinite; opacity 0.55 at 50%",
+        "purpose": "Urgent countdown on a held sign."
+      },
+      {
+        "name": "toast-in",
+        "value": "280ms ease-out; translateY(8px) and opacity",
+        "purpose": "Toast entry."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition duration 1ms, 1 iteration",
+        "purpose": "prefers-reduced-motion collapses all motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "1180px",
+        "purpose": "Detail grids and stat strip go single-column."
+      },
+      {
+        "name": "rail-to-bar",
+        "value": "900px",
+        "purpose": "Rail becomes a sticky top bar with status; keyboard hints hide."
+      },
+      {
+        "name": "two-line-rows",
+        "value": "700px",
+        "purpose": "Calls and sessions become two-line rows."
+      },
+      {
+        "name": "bar-split",
+        "value": "640px",
+        "purpose": "Top bar splits into two rows; nav keeps its edge fade."
+      }
+    ],
+    "layout": {
+      "railWidth": "232px",
+      "contentMax": "1360px",
+      "mainPadding": "32px 40px 96px; 20px 16px 72px at 900px and below",
+      "signGridMin": "380px",
+      "stackedSignMax": "920px"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink action, including Approve.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Approve <kbd class=\"ds-kbd\">A</kbd></button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 14px;border:1.5px solid transparent;border-radius:3px;font-family:Barlow,system-ui,sans-serif;font-size:14.5px;font-weight:600;line-height:1;cursor:pointer;transition:background-color 120ms,border-color 120ms,transform 80ms}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #14140F}.ds-btn-primary{background:#14140F;color:#fff}.ds-btn-primary:hover{background:#3A3933}.ds-kbd{min-width:20px;padding:1px 5px;border:1px solid currentColor;border-bottom-width:2px;border-radius:3px;font-family:\"JetBrains Mono\",monospace;font-size:11px;opacity:.7}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Reject and other stopping actions.",
+      "html": "<button class=\"ds-btn ds-btn-danger\">Reject</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 14px;border:1.5px solid transparent;border-radius:3px;font-family:Barlow,system-ui,sans-serif;font-size:14.5px;font-weight:600;line-height:1;cursor:pointer;transition:background-color 120ms,border-color 120ms,transform 80ms}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #14140F}.ds-btn-danger{background:#fff;color:#A50D26;border-color:#C8102E}.ds-btn-danger:hover{background:#FBE7EA}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary and cancel actions.",
+      "html": "<button class=\"ds-btn ds-btn-quiet\">Cancel</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 14px;border:1.5px solid transparent;border-radius:3px;font-family:Barlow,system-ui,sans-serif;font-size:14.5px;font-weight:600;line-height:1;cursor:pointer;transition:background-color 120ms,border-color 120ms,transform 80ms}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #14140F}.ds-btn-quiet{background:transparent;color:#14140F;border-color:#C9C6BB}.ds-btn-quiet:hover{background:#ECEAE3}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Text field with label above.",
+      "html": "<label class=\"ds-field\"><span>Reason (optional)</span><input class=\"ds-input\" placeholder=\"Why reject it?\"></label>",
+      "css": ".ds-field{display:grid;gap:6px;font-family:Barlow,system-ui,sans-serif}.ds-field>span{font-size:13px;font-weight:600;color:#3A3933}.ds-input{height:38px;padding:0 10px;border:1.5px solid #C9C6BB;border-radius:3px;background:#fff;font:inherit;font-size:15px;color:#14140F;transition:border-color 120ms}.ds-input:hover{border-color:#5E5C55}.ds-input:focus{outline:none;border-color:#14140F;box-shadow:0 0 0 2px #fff,0 0 0 4px #14140F}"
+    },
+    {
+      "name": "Navigation Rail",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Black sign-plate rail; current item inverted, caution count on Approvals.",
+      "html": "<nav class=\"ds-rail\"><a class=\"ds-rail-link is-current\" href=\"#\">Live</a><a class=\"ds-rail-link\" href=\"#\">Approvals <span class=\"ds-rail-count\">2</span></a><a class=\"ds-rail-link\" href=\"#\">Ledger</a></nav>",
+      "css": ".ds-rail{display:grid;gap:2px;width:232px;padding:10px;background:#14140F;font-family:Barlow,system-ui,sans-serif}.ds-rail-link{display:flex;align-items:center;padding:9px 12px;border-radius:3px;color:#B3B1A8;text-decoration:none;font-weight:500;font-size:15px;transition:background-color 120ms,color 120ms}.ds-rail-link:hover{color:#F5F4EF;background:#22211B}.ds-rail-link.is-current{background:#F5F4EF;color:#14140F}.ds-rail-link:focus-visible{outline:none;box-shadow:0 0 0 2px #14140F,0 0 0 4px #F5F4EF}.ds-rail-count{margin-left:auto;min-width:24px;padding:1px 7px;border-radius:2px;background:#FFC72C;color:#14140F;font-family:\"Barlow Condensed\",sans-serif;font-size:14px;font-weight:700;text-align:center}"
+    },
+    {
+      "name": "Decision Mark",
+      "kind": "chip",
+      "refersTo": "mark-allow",
+      "description": "Outcome plate: pictogram plus word, never colour alone.",
+      "html": "<span class=\"ds-mark ds-mark-allow\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"1.5\" width=\"13\" height=\"13\" rx=\"1.5\" fill=\"currentColor\"/><path d=\"m4.6 8.2 2.3 2.3 4.6-4.9\" fill=\"none\" stroke=\"#00843D\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>Allowed</span></span> <span class=\"ds-mark ds-mark-held\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.6 15 14H1z\" fill=\"currentColor\"/><path d=\"M8 6v3.6\" stroke=\"#FFC72C\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><circle cx=\"8\" cy=\"11.8\" r=\"0.95\" fill=\"#FFC72C\"/></svg><span>Held</span></span>",
+      "css": ".ds-mark{display:inline-flex;align-items:center;gap:5px;padding:2px 7px 2px 5px;border-radius:2px;font-family:\"Barlow Condensed\",sans-serif;font-size:13.5px;font-weight:600;letter-spacing:.035em;text-transform:uppercase;line-height:1.25}.ds-mark-allow{background:#00843D;color:#fff}.ds-mark-held{background:#FFC72C;color:#14140F}"
+    },
+    {
+      "name": "Caution Sign",
+      "kind": "custom",
+      "refersTo": "sign-band-caution",
+      "description": "A held call: band with signal word and countdown, panel with request, rule and decisions.",
+      "html": "<article class=\"ds-sign\" tabindex=\"0\"><header class=\"ds-sign-band\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.6 15 14H1z\" fill=\"currentColor\"/><path d=\"M8 6v3.6\" stroke=\"#FFC72C\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><circle cx=\"8\" cy=\"11.8\" r=\"0.95\" fill=\"#FFC72C\"/></svg><span class=\"ds-sign-word\">Caution</span><span class=\"ds-sign-sub\">Approval needed</span><span class=\"ds-sign-clock\">2:45</span></header><div class=\"ds-sign-panel\"><p><strong>Claude Code</strong> wants to run <code class=\"ds-tool\">db.query</code></p><pre class=\"ds-args\">DELETE FROM users WHERE created_at &lt; '2024-01-01'</pre><p class=\"ds-why\"><span class=\"ds-rule\">sql-writes-need-approval</span> Writes to the database need a person.</p><div class=\"ds-actions\"><button class=\"ds-b ds-b-p\">Approve</button><button class=\"ds-b ds-b-d\">Reject</button></div></div></article>",
+      "css": ".ds-sign{max-width:440px;border:2px solid #14140F;border-radius:5px;background:#fff;box-shadow:0 1px 0 rgba(20,20,15,.04),0 2px 6px -2px rgba(20,20,15,.1);overflow:hidden;font-family:Barlow,system-ui,sans-serif;color:#14140F;transition:box-shadow 160ms cubic-bezier(.16,1,.3,1)}.ds-sign:focus-visible,.ds-sign:hover{outline:none;box-shadow:0 2px 4px -1px rgba(20,20,15,.08),0 12px 28px -10px rgba(20,20,15,.28)}.ds-sign-band{display:flex;align-items:center;gap:9px;padding:9px 14px 8px 12px;background:#FFC72C;border-bottom:2px solid #14140F}.ds-sign-word{font-family:\"Barlow Condensed\",sans-serif;font-size:24px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1}.ds-sign-sub{font-family:\"Barlow Condensed\",sans-serif;font-size:15px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding-top:3px}.ds-sign-clock{margin-left:auto;font-family:\"Barlow Condensed\",sans-serif;font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}.ds-sign-panel{display:grid;gap:10px;padding:14px 16px 16px}.ds-sign-panel p{margin:0;font-size:16px}.ds-tool{font-family:\"JetBrains Mono\",monospace;font-size:13px;padding:1px 4px;border-radius:2px;background:#ECEAE3}.ds-args{margin:0;padding:9px 11px;border-radius:3px;background:#F5F4EF;border:1px solid #DDDBD2;font-family:\"JetBrains Mono\",monospace;font-size:13px;white-space:pre-wrap}.ds-sign-panel .ds-why{font-size:14px;color:#3A3933}.ds-rule{font-family:\"JetBrains Mono\",monospace;font-size:12px;padding:0 5px;border:1px solid #14140F;border-radius:2px;color:#14140F;margin-right:6px}.ds-actions{display:flex;gap:8px}.ds-b{flex:1;height:40px;border-radius:3px;border:1.5px solid transparent;font:600 15px Barlow,sans-serif;cursor:pointer}.ds-b-p{background:#14140F;color:#fff}.ds-b-p:hover{background:#3A3933}.ds-b-d{background:#fff;color:#A50D26;border-color:#C8102E}.ds-b-d:hover{background:#FBE7EA}.ds-b:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #14140F}"
+    },
+    {
+      "name": "Decision Sign",
+      "kind": "custom",
+      "refersTo": "sign",
+      "description": "A decided call: DANGER, WARNING or NOTICE band (or a green outcome band), plain reason and rule.",
+      "html": "<section class=\"ds-dsign\"><header class=\"ds-dsign-band\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"/><path d=\"M3.9 12.1 12.1 3.9\" stroke=\"currentColor\" stroke-width=\"2.2\"/></svg><span class=\"ds-dsign-word\">Danger</span><span class=\"ds-dsign-sub\">Denied</span></header><div class=\"ds-dsign-panel\"><p>Agents don't read secret files. If a value is needed, a person provides it.</p><span class=\"ds-dsign-rule\">secrets-files</span></div></section>",
+      "css": ".ds-dsign{max-width:560px;border:2px solid #14140F;border-radius:5px;background:#fff;overflow:hidden;font-family:Barlow,system-ui,sans-serif;color:#14140F}.ds-dsign-band{display:flex;align-items:center;gap:9px;padding:9px 14px 8px 12px;background:#C8102E;color:#fff;border-bottom:2px solid #14140F}.ds-dsign-word{font-family:\"Barlow Condensed\",sans-serif;font-size:24px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1}.ds-dsign-sub{font-family:\"Barlow Condensed\",sans-serif;font-size:15px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding-top:3px}.ds-dsign-panel{display:grid;gap:10px;justify-items:start;padding:14px 16px 16px}.ds-dsign-panel p{margin:0;font-size:17px;line-height:1.45}.ds-dsign-rule{font-family:\"JetBrains Mono\",monospace;font-size:12px;padding:0 5px;border:1px solid #14140F;border-radius:2px}"
+    },
+    {
+      "name": "Risk Meter",
+      "kind": "custom",
+      "description": "The one four-segment ink risk ramp.",
+      "html": "<span class=\"ds-risk\"><span class=\"ds-risk-bars\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i></i></span><span class=\"ds-risk-label\">High</span></span>",
+      "css": ".ds-risk{display:inline-flex;align-items:center;gap:7px;font-family:Barlow,system-ui,sans-serif}.ds-risk-bars{display:inline-flex;align-items:flex-end;gap:2px}.ds-risk-bars i{width:4px;height:11px;border-radius:1px;background:#C9C6BB}.ds-risk-bars i.on{background:#14140F}.ds-risk-label{font-size:12.5px;color:#5E5C55}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Posted Sign",
+    "overview": "Proctor is a wall of enamel safety signage put to work on agent tool calls. Every decision is posted the way ANSI Z535 and ISO 7010 post a hazard: one signal word, one colour, one plain sentence, and a pictogram that carries the meaning on its own. Everything that is not a decision stays in sign-white and sign-black, so the five safety colours are rare enough to be read at a glance from a dashboard docked beside an editor.\n\nThe density is operational: compact 13.5px table rows, a five-cell stat strip, a 24-hour histogram, and held calls posted at full sign weight above all of it. Structure comes from ink rules (a 2px rule under every page title, a 1.5px ink rule under every table head) and from flat white plates on a warm off-white ground, not from cards floating on shadows. Type is condensed and industrial where a sign would print words, and plain humanist sans everywhere a person reads.\n\nThe world refuses the category default: no neutral dark console, no KPI tile grid, no approval hidden in a modal. A held call is a sign on the page, decided with A and R.",
+    "keyCharacteristics": [
+      "Sign-white ground (#F5F4EF) with white plates and a sign-black rail.",
+      "Five ANSI safety colours, each bound to one decision outcome and never used alone.",
+      "Barlow Condensed for signal words, numerals, titles; Barlow for UI; JetBrains Mono for machine text.",
+      "2px ink-bordered signs with a coloured band and a white panel.",
+      "One four-segment ink risk ramp, used everywhere risk appears.",
+      "One reveal (a clip-path unroll) and one row wash; reduced motion collapses both."
+    ],
+    "rules": [
+      {
+        "name": "The Decision-Only Rule",
+        "body": "A safety colour appears only where a call was decided, is waiting to be decided, or is the control that decides it. Navigation, chrome and data that is not a decision stay ink on white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Never-Alone Rule",
+        "body": "Every safety colour is paired with its pictogram and its word (CAUTION, DANGER, WARNING, NOTICE, or the outcome). A coloured swatch without both is a defect.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Voices Rule",
+        "body": "Condensed is what the sign says, Barlow is what the person reads, mono is what the machine wrote. A rule id is always mono, inside a 1px ink-bordered tag.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Numerals Rule",
+        "body": "Counts, clocks and times use tabular figures so columns and countdowns do not jitter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Outcome-In-View Rule",
+        "body": "At any width, a call's decision mark stays visible without horizontal scrolling.",
+        "section": "layout"
+      },
+      {
+        "name": "The Active-Sign-Lifts Rule",
+        "body": "Only the sign that A and R will act on is lifted. Every other surface stays on the plane.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** spend caution, danger, safe, notice and warning only on decisions, pending decisions and the controls that make them.",
+      "**Do** pair every safety colour with its pictogram and its word.",
+      "**Do** post a held call as a CAUTION sign with band, countdown, plain request, rule and reason, then Approve and Reject on A and R.",
+      "**Do** use Barlow Condensed for signal words, numerals, titles and labels; Barlow for UI text; JetBrains Mono for arguments, hashes and rule ids.",
+      "**Do** put a 2px ink rule under every page title and a 1.5px ink rule under every table head.",
+      "**Do** use the one four-segment ink risk ramp wherever risk appears.",
+      "**Do** keep a call's decision mark in view at every width; collapse rows to two lines at ≤700px.",
+      "**Do** limit motion to the sign reveal and the fresh-row wash, and collapse both under reduced motion."
+    ],
+    "donts": [
+      "**Don't** use a neutral dark console, a KPI tile grid, or a modal for approvals.",
+      "**Don't** show status by colour alone.",
+      "**Don't** colour navigation, chrome or non-decision data with a safety colour.",
+      "**Don't** make Approve green; it is the ink primary button.",
+      "**Don't** round plates past 5px or add shadows to passive tables and strips.",
+      "**Don't** invent a second risk scale or colour the risk ramp."
+    ]
+  }
+}

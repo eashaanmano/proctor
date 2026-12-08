@@ -21,9 +21,11 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "start": "node packages/gateway/dist/cli.js start",
+    "demo": "node packages/demo/dist/run-demo.js",
     "dev:dashboard": "npm run dev -w @proctor/dashboard",
     "bench": "node packages/bench/dist/cli.js",
     "verify": "node packages/gateway/dist/cli.js verify",
+    "smoke:bridge": "node scripts/smoke-bridge.mjs",
     "clean": "node scripts/clean.mjs"
   },
   "devDependencies": {
