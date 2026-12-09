@@ -43,7 +43,7 @@ export function ApprovalsScreen() {
                   </p>
                   <p className="decided__meta">
                     {c.outcome === 'timed_out'
-                      ? 'No one decided in time, so Proctor rejected it'
+                      ? (c.approval?.note?.replace(/[.!?\s]+$/, '') ?? 'No one decided in time, so Proctor rejected it')
                       : `${c.outcome === 'rejected' ? 'Rejected' : 'Approved'} by ${c.approval?.by ?? 'unknown'}${c.approval?.note ? `: “${c.approval.note}”` : ''}`}{' '}
                     · {stamp(c.receivedAt)}
                     {c.durationMs !== null ? ` · agent waited ${duration(c.durationMs)}` : ''}

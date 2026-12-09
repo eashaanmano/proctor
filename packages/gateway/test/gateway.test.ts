@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { createInProcessTransport, DEMO_SERVER_KINDS } from '@proctor/demo';
-import { Gateway, parseConfig } from '@proctor/gateway';
+import { ApprovalBroker, Gateway, parseConfig } from '@proctor/gateway';
 
 const POLICY = fileURLToPath(new URL('../../../policies/default.yaml', import.meta.url));
 const ADMIN = 'test-admin-token-0123456789';
@@ -98,6 +98,26 @@ describe('call pipeline', () => {
     expect(text(result)).toMatch(/Ada rejected this call in Proctor\. Their note: "Checks are still pending"\./);
   });
 
+  it('records an agent that stops waiting, and never runs its held call', async () => {
+    const controller = new AbortController();
+    const pending = gw.pipeline.handle({
+      agentId: 'claude-code',
+      sessionId: 'ses_test',
+      exposedName: 'db__query',
+      args: { sql: "UPDATE users SET plan = 'free' WHERE id = 4" },
+      signal: controller.signal,
+    });
+    await vi.waitFor(() => expect(gw.store.listHeld()).toHaveLength(1));
+    const held = gw.store.listHeld()[0]!;
+    controller.abort();
+    expect(text(await pending)).toMatch(/^Not delivered: the agent stopped waiting/);
+    expect(gw.store.getCall(held.id)).toMatchObject({
+      outcome: 'timed_out',
+      approval: { by: null, note: 'The agent stopped waiting before anyone decided, so Proctor never ran it.' },
+    });
+    expect(text(await call('db__query', { sql: 'SELECT plan FROM users WHERE id = 4' }))).toMatch(/business/);
+  });
+
   it('fails closed on tools nobody provides', async () => {
     const result = await call('payments__refund', { amount: 100 });
     expect(result.isError).toBe(true);
@@ -187,5 +207,21 @@ describe('HTTP surface', () => {
     const res = await fetch(`${url}/api/report?format=md`, { headers: { authorization: `Bearer ${ADMIN}` } });
     expect(res.headers.get('content-disposition')).toMatch(/proctor-evidence-/);
     expect(await res.text()).toMatch(/# Proctor evidence report/);
+  });
+});
+
+describe('approval broker', () => {
+  it('says why a held call ended without a decision', async () => {
+    const broker = new ApprovalBroker();
+    expect(await broker.wait('call_timeout', 10).result).toMatchObject({ verdict: 'timed_out', lapse: 'timeout', by: null });
+
+    const controller = new AbortController();
+    const left = broker.wait('call_left', 60_000, controller.signal).result;
+    const shutdown = broker.wait('call_shutdown', 60_000).result;
+    controller.abort();
+    broker.rejectAll();
+    expect(await left).toMatchObject({ verdict: 'timed_out', lapse: 'agent_left' });
+    expect(await shutdown).toMatchObject({ verdict: 'timed_out', lapse: 'shutdown', note: expect.stringMatching(/shut down/) });
+    expect(broker.size).toBe(0);
   });
 });

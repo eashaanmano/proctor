@@ -238,12 +238,13 @@ export class CallPipeline {
         );
       }
       if (resolution.verdict === 'timed_out') {
-        return finish(
-          'timed_out',
-          errorResult(
-            `No one approved this call within ${formatDuration(timeoutMs)}, so Proctor rejected it. Ask the user to watch for it at ${this.deps.dashboardUrl()}/approvals and then try again.`,
-          ),
-        );
+        const message =
+          resolution.lapse === 'agent_left'
+            ? 'Not delivered: the agent stopped waiting before anyone decided, so Proctor never ran this call.'
+            : resolution.lapse === 'shutdown'
+              ? 'Proctor shut down before anyone decided, so it rejected this call. Try again once Proctor is running.'
+              : `No one approved this call within ${formatDuration(timeoutMs)}, so Proctor rejected it. Ask the user to watch for it at ${this.deps.dashboardUrl()}/approvals and then try again.`;
+        return finish('timed_out', errorResult(message));
       }
       approved = true;
     }

@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { toNodeHandler } from '@modelcontextprotocol/node';
 import type { Judge } from '@proctor/core';
 import { ApiRouter, sendJson } from './api.js';
-import { ApprovalBroker } from './approvals.js';
+import { ApprovalBroker, LAPSE_NOTES } from './approvals.js';
 import { AdminAuth } from './auth.js';
 import { publicUrl, type ProctorConfig } from './config.js';
 import { EventBus } from './events.js';
@@ -164,10 +164,16 @@ export class Gateway {
     else log.info(`Ledger verified: ${verification.checked} entries`);
 
     for (const orphan of this.store.orphanedCalls()) {
-      const outcome = orphan.status === 'held' ? 'timed_out' : 'error';
+      const held = orphan.status === 'held';
+      const outcome = held ? 'timed_out' : 'error';
       const at = new Date().toISOString();
       this.store.tx(() => {
-        this.store.updateCall(orphan.id, { status: 'done', outcome, completedAt: at });
+        this.store.updateCall(orphan.id, {
+          status: 'done',
+          outcome,
+          completedAt: at,
+          ...(held ? { approvalNote: LAPSE_NOTES.restart, approvalResolvedAt: at } : {}),
+        });
         this.store.append({
           ts: at,
           type: 'call.completed',
@@ -268,7 +274,7 @@ export class Gateway {
 
   async close(): Promise<void> {
     if (this.verifier) clearTimeout(this.verifier);
-    this.approvals.rejectAll('Proctor is shutting down.');
+    this.approvals.rejectAll();
     this.policy.close();
     if (this.http) {
       await new Promise<void>((resolve) => {

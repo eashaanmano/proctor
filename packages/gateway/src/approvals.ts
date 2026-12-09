@@ -1,11 +1,24 @@
 export type ApprovalVerdict = 'approved' | 'rejected' | 'timed_out';
 
+/** Why a held call ended without a person's decision. `restart` is set by the gateway for calls a previous process left held. */
+export type ApprovalLapse = 'timeout' | 'agent_left' | 'shutdown' | 'restart';
+
 export interface ApprovalResolution {
   verdict: ApprovalVerdict;
   by: string | null;
+  /** The reviewer's note, or for a lapse, a sentence saying what happened. */
   note: string | null;
   at: string;
+  /** Set when verdict is `timed_out`. */
+  lapse?: ApprovalLapse;
 }
+
+export const LAPSE_NOTES: Record<ApprovalLapse, string> = {
+  timeout: 'No one decided in time, so Proctor rejected it.',
+  agent_left: 'The agent stopped waiting before anyone decided, so Proctor never ran it.',
+  shutdown: 'Proctor shut down before anyone decided, so it rejected the call.',
+  restart: 'Proctor restarted before anyone decided, so the call was closed without running.',
+};
 
 interface Pending {
   resolve: (r: ApprovalResolution) => void;
@@ -33,17 +46,10 @@ export class ApprovalBroker {
         this.pending.delete(callId);
         resolve(r);
       };
-      const timer = setTimeout(
-        () => finish({ verdict: 'timed_out', by: null, note: 'No one decided before the timeout.', at: new Date(this.now()).toISOString() }),
-        timeoutMs,
-      );
+      const timer = setTimeout(() => finish(this.lapse('timeout')), timeoutMs);
       timer.unref?.();
       this.pending.set(callId, { resolve: finish, timer, expiresAt });
-      signal?.addEventListener(
-        'abort',
-        () => finish({ verdict: 'timed_out', by: null, note: 'The agent stopped waiting.', at: new Date(this.now()).toISOString() }),
-        { once: true },
-      );
+      signal?.addEventListener('abort', () => finish(this.lapse('agent_left')), { once: true });
     });
     return { expiresAt, result };
   }
@@ -65,9 +71,13 @@ export class ApprovalBroker {
   }
 
   /** Rejects everything still waiting. Used on shutdown so agents get an answer. */
-  rejectAll(note: string): void {
+  rejectAll(): void {
     for (const id of [...this.pending.keys()]) {
-      this.pending.get(id)?.resolve({ verdict: 'timed_out', by: null, note, at: new Date(this.now()).toISOString() });
+      this.pending.get(id)?.resolve(this.lapse('shutdown'));
     }
+  }
+
+  private lapse(lapse: ApprovalLapse): ApprovalResolution {
+    return { verdict: 'timed_out', by: null, note: LAPSE_NOTES[lapse], at: new Date(this.now()).toISOString(), lapse };
   }
 }

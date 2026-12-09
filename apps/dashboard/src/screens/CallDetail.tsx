@@ -25,6 +25,12 @@ const LEDGER_WORD: Record<string, string> = {
   'call.completed': 'Call completed',
 };
 
+/** A held call can end with no one deciding (timeout, agent left, shutdown); don't label that "Person decided". */
+function ledgerWord(type: string, payload: unknown): string {
+  if (type === 'approval.resolved' && !(payload as { by?: string | null } | null)?.by) return 'No one decided';
+  return LEDGER_WORD[type] ?? type;
+}
+
 export function CallDetailScreen({ id }: { id: string }) {
   // Refetch when the live copy of this call changes, so a held call updates in place.
   const liveVersion = useLive((s) => {
@@ -162,7 +168,7 @@ export function CallDetailScreen({ id }: { id: string }) {
             {data.ledger.map((e) => (
               <li key={e.seq} className="chain__link">
                 <span className="chain__seq num">#{e.seq}</span>
-                <span className="chain__type">{LEDGER_WORD[e.type] ?? e.type}</span>
+                <span className="chain__type">{ledgerWord(e.type, e.payload)}</span>
                 <span className="chain__hash" title={`hash ${e.hash}\nprevious ${e.prevHash}`}>
                   {shortHash(e.hash)}
                 </span>
@@ -194,7 +200,8 @@ function Posted({ call }: { call: CallDetail }) {
       message = `${by} rejected it, and the agent was told${note ? ` why: “${note}”` : ' it was rejected.'}`;
       break;
     case 'timed_out':
-      message = 'No one decided before the clock ran out, so Proctor rejected it.';
+      // The gateway records why: the clock ran out, the agent stopped waiting, or Proctor shut down.
+      message = note ?? 'No one decided before the clock ran out, so Proctor rejected it.';
       break;
     case 'approved':
       message = `${by} approved it, and the call ran.`;

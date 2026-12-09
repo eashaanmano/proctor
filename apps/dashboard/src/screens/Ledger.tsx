@@ -11,7 +11,7 @@ import { useLive } from '../lib/live';
 const TYPES = [
   ['', 'All entries'],
   ['call.decided', 'Policy decisions'],
-  ['approval.resolved', 'Human decisions'],
+  ['approval.resolved', 'Approval outcomes'],
   ['call.completed', 'Completed calls'],
   ['policy.loaded', 'Policy loads'],
   ['ledger.verified', 'Verifications'],
